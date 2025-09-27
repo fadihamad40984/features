@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All-in-1 IT Platform — Functional Requirements</title>
+  <meta name="description" content="Functional requirements for the All-in-1 IT Platform — MVP, Advanced, Future phases." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fustat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #12141a;
+      --panel-2: #171923;
+      --text: #e8eaed;
+      --muted: #a3a8b3;
+      --accent: #4f8cff;
+      --accent-2: #7aa4ff;
+      --border: #252a36;
+      --good: #30c48d;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --shadow: 0 6px 24px rgba(0,0,0,0.28);
+      --radius: 12px;
+    }
+
+    /* Light mode overrides */
+    :root.light {
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --panel-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-2: #3b82f6;
+      --border: #e5e7eb;
+      --shadow: 0 6px 20px rgba(19,35,62,0.08);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      background: linear-gradient(180deg, var(--panel) 0%, var(--panel-2) 100%);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: radial-gradient(120% 120% at 0% 0%, rgba(79,140,255,0.18) 0%, transparent 40%);
+    }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: white; font-weight: 800;
+      box-shadow: 0 8px 28px rgba(79, 140, 255, 0.35);
+    }
+    .brand h1 {
+      font-size: 16px; margin: 0; line-height: 1.2;
+    }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .tools { margin: 18px 0 12px; display: flex; gap: 8px; }
+    .btn {
+      padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text);
+      font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .search {
+      margin: 6px 0 14px; position: relative;
+    }
+    .search input {
+      width: 100%; padding: 10px 12px 10px 36px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--panel-2);
+      color: var(--text); outline: none;
+    }
+    .search .icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+
+    nav {
+      margin-top: 8px; overflow: auto; max-height: calc(100vh - 200px);
+    }
+    nav a {
+      display: block; padding: 8px 10px; border-radius: 8px; color: var(--text);
+      text-decoration: none; font-size: 13px; border: 1px solid transparent;
+    }
+    nav a:hover { background: var(--panel-2); border-color: var(--border); }
+    nav .section { margin-top: 10px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 0 8px; }
+
+    /* Main */
+    main { padding: 28px 28px 60px; }
+    .hero {
+      display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 18px;
+      padding: 18px; border-radius: var(--radius);
+      background: radial-gradient(140% 140% at 10% -10%, rgba(79,140,255,0.18) 0%, transparent 40%), var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { margin: 0 0 6px; font-size: 22px; }
+    .hero p { margin: 0; color: var(--muted); }
+
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+    }
+    .chip { font-size: 12px; color: var(--text); padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); }
+
+    h3 { font-size: 18px; margin: 18px 0 10px; }
+    .card {
+      border: 1px solid var(--border); background: var(--panel);
+      border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .phase-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .phase-header .title { display: flex; align-items: center; gap: 10px; }
+    .badge { font-size: 11px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel-2); color: var(--muted); }
+
+    details { border: 1px solid var(--border); background: var(--panel); border-radius: 12px; margin: 10px 0; }
+    summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+    summary::-webkit-details-marker { display: none; }
+    .chev { transition: transform .2s ease; color: var(--muted); }
+    details[open] .chev { transform: rotate(90deg); }
+    .content { padding: 0 14px 12px; color: var(--text); }
+    .content p { color: var(--muted); }
+
+    ul { margin: 6px 0 10px; padding-left: 18px; }
+    li { margin: 6px 0; }
+    .muted { color: var(--muted); }
+
+    .notice {
+      display: flex; gap: 10px; align-items: center; border: 1px dashed var(--border);
+      padding: 10px 12px; border-radius: 10px; background: var(--panel-2); color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      nav { max-height: none; }
+    }
+
+    /* Print-friendly */
+    @media print {
+      :root { --bg: #ffffff; --text: #111827; --panel: #ffffff; --panel-2: #ffffff; --border: #d1d5db; }
+      .sidebar, .tools, .search, .notice { display: none !important; }
+      .layout { grid-template-columns: 1fr; }
+      main { padding: 0; }
+      a { color: inherit; text-decoration: none; }
+      details[open] { border: 1px solid #d1d5db; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">A1</div>
+        <div>
+          <h1>All-in-1 IT Platform</h1>
+          <p class="muted">Functional Requirements</p>
+        </div>
+      </div>
+      <div class="tools">
+        <button class="btn" id="toggle-theme" title="Toggle dark/light">Dark</button>
+        <button class="btn" id="expand-all" title="Expand all">Expand</button>
+        <button class="btn" id="collapse-all" title="Collapse all">Collapse</button>
+      </div>
+      <div class="search">
+        <span class="icon">🔎</span>
+        <input id="search" type="search" placeholder="Search requirements..." aria-label="Search requirements" />
+      </div>
+      <nav aria-label="On this page">
+        <div class="section">Overview</div>
+        <a href="#scope">Scope & Audience</a>
+        <a href="#languages">Languages</a>
+        <div class="section">Phases</div>
+        <a href="#phase1">MVP (Phase 1)</a>
+        <a href="#phase2">Advanced (Phase 2)</a>
+        <a href="#phase3">Future (Phase 3)</a>
+        <div class="section">Cross-cutting</div>
+        <a href="#cross">Cross-Cutting Considerations</a>
+        <a href="#entities">Entity Model</a>
+        <a href="#admin">Admin Console</a>
+        <a href="#metrics">Success Metrics</a>
+      </nav>
+    </aside>
+    <main>
+      <section class="hero">
+        <div>
+          <h2>All-in-1 IT Platform — Functional Requirements</h2>
+          <p>Helping university students in Palestine explore IT companies, prepare for jobs, and get AI-powered career support.</p>
+          <div class="meta">
+            <span class="chip">Regions: Ramallah, Nablus → nationwide</span>
+            <span class="chip">Roles: Student · Company · Mentor · Admin</span>
+            <span class="chip">AR/EN with RTL</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="scope" class="card">
+        <div class="phase-header">
+          <div class="title">
+            <span class="badge">Overview</span>
+            <h3>Scope and Audience</h3>
+          </div>
+        </div>
+        <div class="content">
+          <ul>
+            <li><strong>Target users</strong>: university students in Palestine, company representatives, mentors, admins.</li>
+            <li><strong>Regions</strong>: focus on Ramallah & Nablus; scalable to all cities.</li>
+            <li><strong>Purpose</strong>: discovery of companies, interview prep, AI career assistance.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="languages" class="card">
+        <div class="phase-header">
+          <div class="title">
+            <span class="badge">I18N</span>
+            <h3>Languages</h3>
+          </div>
+        </div>
+        <div class="content">
+          <ul>
+            <li>Arabic and English support with RTL/LTR layout considerations.</li>
+            <li>Language switcher with persisted preference.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="phase1" class="card" data-phase="mvp">
+        <div class="phase-header">
+          <div class="title">
+            <span class="badge" style="color:#30c48d;border-color:#244a3c;">MVP</span>
+            <h3>MVP (Phase 1)</h3>
+          </div>
+        </div>
+        <details open>
+          <summary><span class="chev">▶</span> Authentication & User Management</summary>
+          <div class="content">
+            <ul>
+              <li>Sign up with email + password; login/logout; JWT-based sessions.</li>
+              <li>Role-based access: student, admin, company (basic).</li>
+              <li>Password reset via email; optional email verification.</li>
+              <li>Profile management (students): name, university, year/major, skills, interests, education, contact, photo.</li>
+              <li>Company accounts saved as draft until admin approval; session expiry and admin revocation.</li>
+              <li>Terms/Privacy acceptance tracking.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Landing Page (Public)</summary>
+          <div class="content">
+            <ul>
+              <li>About, mission/vision, features with 2–3 sample companies and sample questions.</li>
+              <li>Calls-to-action: Login, Sign Up, Explore (teasers). Core features gated until login.</li>
+              <li>Language switcher and RTL support.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Dashboards</summary>
+          <div class="content">
+            <ul>
+              <li><strong>Student</strong>: quick actions, saved questions, upcoming tests, recent scores, suggested companies, latest feed.</li>
+              <li><strong>Company (placeholder)</strong>: pending-approval message, profile form stored but private.</li>
+              <li><strong>Admin</strong>: approve companies, manage questions, oversee users, basic stats and moderation queue.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Companies Directory</summary>
+          <div class="content">
+            <ul>
+              <li>Browse companies in Ramallah & Nablus; listing with logo, location, tags, hiring status.</li>
+              <li>Search and filters: name, location, tech stack, hiring status.</li>
+              <li>Company profile: description, contacts, tags, open positions, similar companies; favorite companies.</li>
+              <li>Admin curation: add/edit/remove companies.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Interview Question Bank</summary>
+          <div class="content">
+            <ul>
+              <li>Categories: Frontend, Backend, DSA, System Design, HR/Behavioral.</li>
+              <li>Search/filter by keywords, difficulty, tags; view question, hints, solution.</li>
+              <li>Community submissions → admin approval/rejection with reason; report duplicates/incorrect.</li>
+              <li>Bookmark/save questions; personal saved list.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Mock Tests</summary>
+          <div class="content">
+            <ul>
+              <li>Timed MCQ tests and simple coding challenges with sample test cases.</li>
+              <li>Admin: define test config (title, topics, difficulty mix, duration, question count, randomization).</li>
+              <li>Test UX: timer, progress, review marks, submit; auto scoring for MCQ and coding (test-cases).</li>
+              <li>Performance dashboard: attempts, scores, time, per-topic breakdown, progress charts; retake limits and resume rules.</li>
+              <li>Admin reporting: attempts, averages, hardest questions; per-item accuracy.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Notifications, Search, Moderation, Accessibility</summary>
+          <div class="content">
+            <ul>
+              <li>In-app and email notifications for key events; basic notification preferences.</li>
+              <li>Global search across companies and questions; saved companies/questions with shareable links.</li>
+              <li>Admin CMS for companies & questions; approvals queue; reporting queue.</li>
+              <li>Localization (AR/EN) and accessibility basics (keyboard, ARIA).</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="phase2" class="card" data-phase="advanced">
+        <div class="phase-header">
+          <div class="title">
+            <span class="badge" style="color:#f59e0b;border-color:#5a4421;">Advanced</span>
+            <h3>Advanced Features (Phase 2)</h3>
+          </div>
+        </div>
+        <details open>
+          <summary><span class="chev">▶</span> AI Career Helper</summary>
+          <div class="content">
+            <ul>
+              <li>LinkedIn profile analyzer: URL/PDF input; suggestions for headline, summary, skills.</li>
+              <li>AI resume/CV generator with templates; export PDF/DOCX; resume scoring vs JD.</li>
+              <li>Personalized job recommendations from profile, skills, history, saved items.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Job Scraping Engine</summary>
+          <div class="content">
+            <ul>
+              <li>Sources: LinkedIn (TOS-aware), local company sites; scheduled crawls with deduping.</li>
+              <li>Job model: title, company, location, type, seniority, tags, source URL, posted date.</li>
+              <li>Latest Jobs widget and page; admin controls for sources and frequency.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Portfolio & Projects Hub</summary>
+          <div class="content">
+            <ul>
+              <li>Upload or link projects (GitHub, Behance, website) with descriptions, tech stack, screenshots, tags.</li>
+              <li>Visibility controls; companies browse and filter student portfolios; shortlist profiles.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Mentorship & Networking</summary>
+          <div class="content">
+            <ul>
+              <li>Mentor role; students send mentorship requests with goals and availability.</li>
+              <li>Scheduling with calendar integrations (Google/Outlook); slot booking for mock interviews.</li>
+              <li>In-app messaging (text, attachments); safety controls (report/block).</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Company Management (Extended)</summary>
+          <div class="content">
+            <ul>
+              <li>Company self-service profiles (logo, banners, culture, benefits) with approval workflow.</li>
+              <li>Job posting CRUD; applicant views with basic ATS: shortlist, reject, move to interview.</li>
+              <li>Talent search: query student profiles by skills, projects, university, graduation year.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Testing & Learning Extensions</summary>
+          <div class="content">
+            <ul>
+              <li>Richer coding challenges: multiple hidden tests; time/space notes.</li>
+              <li>Learning paths: curated tracks with progress; prerequisites.</li>
+              <li>Practice mode with spaced repetition for saved items.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Analytics & Additional Functions</summary>
+          <div class="content">
+            <ul>
+              <li>Student insights: strengths/weaknesses and recommendations.</li>
+              <li>Company analytics: job performance, applicant funnel.</li>
+              <li>Admin analytics: growth, content quality, moderation queues.</li>
+              <li>SSO with universities (SAML/OAuth), multi-tenant campus views, data export, content versioning, advanced moderation.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="phase3" class="card" data-phase="future">
+        <div class="phase-header">
+          <div class="title">
+            <span class="badge" style="color:#7aa4ff;border-color:#2d3f66;">Future</span>
+            <h3>Future Features (Phase 3)</h3>
+          </div>
+        </div>
+        <details open>
+          <summary><span class="chev">▶</span> Gamification</summary>
+          <div class="content">
+            <ul>
+              <li>Points for questions, tests, contributions, mentorship hours.</li>
+              <li>Leaderboards: university, city, nationwide; category leaderboards.</li>
+              <li>Badges/achievements and optional rewards store.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Anonymous Company Reviews</summary>
+          <div class="content">
+            <ul>
+              <li>Structured interview experience submissions with ratings (difficulty, professionalism, fairness).</li>
+              <li>Human + automated moderation; flag/appeal; summarized insights per company.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Scholarships, Internships, and Events</summary>
+          <div class="content">
+            <ul>
+              <li>Events calendar (career fairs, hackathons, trainings) with filters and RSVPs.</li>
+              <li>Scholarship and internship listings; deadlines and eligibility.</li>
+              <li>Organizer tools for creation, participant management, attendance, feedback.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> AI Interview Assistant</summary>
+          <div class="content">
+            <ul>
+              <li>Simulated behavioral and technical interviews (chat/voice) with adaptive difficulty.</li>
+              <li>Feedback with rubric-based scoring, transcript summaries, personalized study plan.</li>
+              <li>Live coding interviews with execution and pair mode.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Community & Collaboration</summary>
+          <div class="content">
+            <ul>
+              <li>Forums/boards with categories, upvotes, accepted answers; Arabic-first Q&A.</li>
+              <li>Study groups for collaborative prep; scheduler; shared question sets.</li>
+              <li>Knowledge base with localized guides for internships, CVs, interviews.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary><span class="chev">▶</span> Market & Ecosystem Extensions</summary>
+          <div class="content">
+            <ul>
+              <li>Employer marketplace with verified partners and premium branding slots.</li>
+              <li>Alumni network and referral pipelines; salary insights and city comparisons.</li>
+              <li>Public read-only API; mobile apps (offline MCQs); browser extension for saving jobs/questions.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="cross" class="card">
+        <div class="phase-header">
+          <div class="title">
+            <span class="badge">Cross-cutting</span>
+            <h3>Cross-Cutting Functional Considerations</h3>
+          </div>
+        </div>
+        <div class="content">
+          <ul>
+            <li>Roles/permissions matrix: Student, Company, Mentor, Admin; extensible Moderator/Editor.</li>
+            <li>Privacy/consent: scraping opt-ins, regional privacy preferences.</li>
+            <li>Security: rate limits, CAPTCHA on signup/submissions, audit logs for admin actions.</li>
+            <li>Compliance: robots.txt/TOS for scraping; data residency documentation.</li>
+            <li>Observability: activity logs, error logging, health dashboard; backups & restore tools.</li>
+            <li>Quality: plagiarism detection (future), test integrity (randomization, pools, optional proctoring).</li>
+            <li>Integrations: GitHub portfolio import; Drive/OneDrive for resumes; Calendar integrations.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="entities" class="card">
+        <div class="phase-header">
+          <div class="title">
+            <span class="badge">Model</span>
+            <h3>Entity Model (Conceptual)</h3>
+          </div>
+        </div>
+        <div class="content">
+          <ul>
+            <li><strong>User</strong>: id, roles, profile, language, notification settings.</li>
+            <li><strong>StudentProfile</strong>: education, skills, projects, test history, saved items.</li>
+            <li><strong>Company</strong>: profile, approval status, tags, contacts, jobs.</li>
+            <li><strong>Job</strong>: title, description, tags, location, source, status, posted_at, apply_url.</li>
+            <li><strong>Question</strong>: prompt, solution, category, difficulty, tags, status, author.</li>
+            <li><strong>Test</strong>: config, question set, duration, attempt rules.</li>
+            <li><strong>Attempt</strong>: user, test, answers, score, time_taken, breakdown.</li>
+            <li><strong>PortfolioProject</strong>: title, description, links, tech, media.</li>
+            <li><strong>Mentorship</strong>: mentor, student, status, sessions, feedback.</li>
+            <li><strong>Message</strong>: participants, content, timestamps, flags.</li>
+            <li><strong>Event</strong>: organizer, type, location/online, capacity, RSVP, attendance.</li>
+            <li><strong>Review</strong> (future): company, role, ratings, text, status.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="admin" class="card">
+        <div class="phase-header">
+          <div class="title">
+            <span class="badge">Admin</span>
+            <h3>Admin Console Capabilities by Phase</h3>
+          </div>
+        </div>
+        <div class="content">
+          <ul>
+            <li><strong>Phase 1</strong>: Approvals (companies, questions), CRUD entities, basic user management.</li>
+            <li><strong>Phase 2</strong>: Job source config, scraping controls, analytics, moderation queues.</li>
+            <li><strong>Phase 3</strong>: Reviews moderation, events/community tools, gamification and rewards.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="metrics" class="card">
+        <div class="phase-header">
+          <div class="title">
+            <span class="badge">KPIs</span>
+            <h3>Success Metrics (Outcomes)</h3>
+          </div>
+        </div>
+        <div class="content">
+          <ul>
+            <li><strong>Phase 1</strong>: student signups, completed tests, saved questions, approved companies.</li>
+            <li><strong>Phase 2</strong>: AI resume generations, job applications routed, mentorship sessions booked.</li>
+            <li><strong>Phase 3</strong>: community engagement, interview simulations, leaderboard participation.</li>
+          </ul>
+          <div class="notice" role="note">
+            <span>ℹ️</span>
+            <span>This document is the functional scope. No implementation code is included.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      const root = document.documentElement;
+      const btnTheme = document.getElementById('toggle-theme');
+      const btnExpand = document.getElementById('expand-all');
+      const btnCollapse = document.getElementById('collapse-all');
+      const search = document.getElementById('search');
+
+      // Theme persistence
+      const saved = localStorage.getItem('pref-theme');
+      if (saved === 'light') {
+        root.classList.add('light');
+        btnTheme.textContent = 'Light';
+      }
+
+      btnTheme.addEventListener('click', () => {
+        const isLight = root.classList.toggle('light');
+        localStorage.setItem('pref-theme', isLight ? 'light' : 'dark');
+        btnTheme.textContent = isLight ? 'Light' : 'Dark';
+      });
+
+      // Expand/Collapse all
+      function allDetails() { return Array.from(document.querySelectorAll('details')); }
+      btnExpand.addEventListener('click', () => { allDetails().forEach(d => d.open = true); });
+      btnCollapse.addEventListener('click', () => { allDetails().forEach(d => d.open = false); });
+
+      // Search filter
+      function normalize(s){ return (s||'').toLowerCase().replace(/\s+/g,' '); }
+      search.addEventListener('input', (e) => {
+        const q = normalize(e.target.value);
+        const cards = Array.from(document.querySelectorAll('section.card'));
+        if (!q) {
+          cards.forEach(c => c.style.display = '');
+          allDetails().forEach(d => { /* keep state as-is */ });
+          return;
+        }
+        const hitDetails = new Set();
+        cards.forEach(card => {
+          const text = normalize(card.innerText);
+          const match = text.includes(q);
+          card.style.display = match ? '' : 'none';
+          if (match) {
+            card.querySelectorAll('details').forEach(d => hitDetails.add(d));
+          }
+        });
+        // Open matched sections for context
+        hitDetails.forEach(d => d.open = true);
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault(); search.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
